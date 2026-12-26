@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Masuk · SH Academy Belajar</title>
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef1f7;color:#13213d;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.k{background:#fff;border-radius:18px;padding:32px 28px;max-width:420px;margin:16px;text-align:center;box-shadow:0 6px 24px rgba(19,33,61,.10)}
+img{width:56px;height:56px;border-radius:14px}
+h1{font-size:20px;margin:14px 0 6px}
+p{color:#3b4558;line-height:1.6;font-size:15px;margin:0}
+a.b{display:inline-block;margin-top:18px;background:#c9a84c;color:#13213d;font-weight:bold;text-decoration:none;padding:13px 28px;border-radius:12px}
+</style>
+</head>
+<body>
+<div class="k">
+  <img src="logo.png" alt="SH">
+  <h1 id="j">Memproses masuk…</h1>
+  <p id="t">Mohon tunggu sebentar.</p>
+  <a class="b" id="b" href="#" style="display:none">Lanjutkan</a>
+</div>
+<script>
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbxiA9NpUWDxVNxG-VGexTl9DIQ3sfohoLlMIwoXTo4GopBf0pyLKDKtjP-gh8aYdqvT/exec';
+  var v = new URLSearchParams(location.search).get('v') || '';
+  if (!/^[a-f0-9]{40}$/.test(v)) {
+    document.getElementById('j').textContent = 'Tautan tidak valid';
+    document.getElementById('t').textContent = 'Tautan masuk ini tidak lengkap atau sudah kedaluwarsa. Silakan minta kode baru dari aplikasi, atau ketik kode 6 angka dari email.';
+    return;
+  }
+  var u = EXEC + '?verif=' + v;
+  var b = document.getElementById('b'); b.href = u;
+  setTimeout(function () { b.style.display = 'inline-block'; }, 2500);
+  location.replace(u);
+})();
+</script>
+</body>
+</html>
